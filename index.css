@@ -1,0 +1,478 @@
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: black;
+    text-shadow: 0px 3px 5px rgba(0, 0, 0, 0.842);
+}
+
+.wallpaper {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("/images/celestial_decay.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.cd-card {
+    width: 150px;
+    height: 150px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.cd-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 50px;
+    width: 100%;
+    margin: 0;
+    border-top: 2px solid #ccc;
+    background: linear-gradient(to top, rgb(29, 29, 29), rgb(131, 131, 131));
+    color: white;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.taskbar img {
+    height: 100%;
+    background-color: rgb(2, 114, 243);
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.apps {
+    display: none;
+    position: fixed;
+    bottom: 50px;
+    left: 0;
+    width: 300px;
+    height: 400px;
+    z-index: 1001;
+    background-color: rgba(0, 0, 0, 0.7);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: start;
+    box-sizing: border-box;
+}
+
+.app {
+    width: 260px;
+    padding: 10px 20px;
+    margin: 0 0 5px 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.app:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.library {
+    width: 500px;
+    height: 400px;
+    position: fixed;
+    top: calc(50% - 200px);
+    left: calc(50% - 250px);
+    z-index: 9;
+    background-color: gray;
+    border: 3px solid #ccc;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    display: none;
+}
+
+.library h1 {
+    margin: 10px 0;
+    font-size: 24px;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.library p {
+    margin: 10px 0;
+    font-size: 14px;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.library #libraryContent {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    gap: 10px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.library #libraryContent::-webkit-scrollbar {
+    display: none;
+}
+
+.libraryheader {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    padding: 10px;
+    border-bottom: 2px solid #ccc;
+    cursor: move;
+    z-index: 10;
+    background: linear-gradient(to top, rgb(29, 29, 29), rgb(160, 160, 160));
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+}
+.librarytitle {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+.libraryheader .librarytitle {
+    margin: 0;
+    font-size: 16px;
+}
+#closeLibrary {
+    margin: 0 0 0 auto;
+    width: 20px;
+}
+
+.libraryheader #closeLibrary {
+    font-size: 20px;
+}
+
+#closeLibrary:hover {
+    color: rgb(143, 143, 143);
+    cursor: pointer;
+}
+
+.uploadApp {
+    width: 500px;
+    height: 400px;
+    position: fixed;
+    top: calc(50% - 200px);
+    left: calc(50% - 250px);
+    z-index: 9;
+    background-color: gray;
+    border-left: 3px solid #ccc;
+    border-right: 3px solid #ccc;
+    border-bottom: 3px solid #ccc;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    display: none;
+}
+.uploadheader {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    padding: 10px;
+    cursor: move;
+    z-index: 10;
+    background: linear-gradient(to top, rgb(29, 29, 29), rgb(160, 160, 160));
+    border: 2px solid #ccc;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+}
+
+#closeUpload {
+    margin: 0 0 0 auto;
+    width: 20px;
+}
+
+#closeUpload:hover {
+    color: rgb(143, 143, 143);
+    cursor: pointer;
+}
+
+.uploadApp form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px 32px;
+    box-sizing: border-box;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.uploadApp form label {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.uploadApp form input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.uploadApp form input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 12px;
+    color: white;
+    background: linear-gradient(to top, rgb(29, 29, 29), rgb(78, 78, 78));
+    border: 0;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.uploadApp form button {
+    align-self: center;
+    margin-top: 10px;
+    padding: 10px 24px;
+    color: white;
+    background: linear-gradient(to top, rgb(29, 29, 29), rgb(100, 100, 100));
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.uploadApp form button:hover {
+    background: rgb(2, 114, 243);
+}
+
+#audioPlayer {
+    display: none;
+}
+
+.music-player {
+    width: 500px;
+    height: 400px;
+    position: fixed;
+    top: calc(50% - 200px);
+    left: calc(50% - 250px);
+    z-index: 9;
+    background-color: gray;
+    border-left: 3px solid #ccc;
+    border-right: 3px solid #ccc;
+    border-bottom: 3px solid #ccc;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    display: none;
+}
+
+.playerHeader {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    padding: 10px;
+    cursor: move;
+    z-index: 10;
+    background: linear-gradient(to top, rgb(29, 29, 29), rgb(160, 160, 160));
+    border: 2px solid #ccc;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+}  
+
+#closePlayer {
+    margin: 0 0 0 auto;
+    width: 20px;
+}
+
+#closePlayer:hover {
+    color: rgb(143, 143, 143);
+    cursor: pointer;
+}
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.player-controls button {
+    background: none;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    color: white;
+    font-size: 24px;
+}
+
+.player-controls button:hover {
+    color: rgb(143, 143, 143);
+}
+
+.fa-backward, .fa-play, .fa-forward {
+    font-size: 24px;
+    cursor: pointer;
+    color: white;
+}
+
+.fa-backward:hover, .fa-play:hover, .fa-forward:hover {
+    color: rgb(143, 143, 143);
+}
+
+.seekbar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+    
+#seekBar {
+    width: auto;
+    height: 5px;
+    flex: 1;
+    min-width: 0;
+    background-color: rgb(143, 143, 143);
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.welcomeWindow {
+    width: 700px;
+    height: 420px;
+    position: fixed;
+    top: calc(50% - 210px);
+    left: calc(50% - 350px);
+    z-index: 10;
+    background-color: gray;
+    border-left: 3px solid #ccc;
+    border-right: 3px solid #ccc;
+    border-bottom: 3px solid #ccc;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.welcomeHeader {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    padding: 10px;
+    cursor: move;
+    z-index: 10;
+    background: linear-gradient(to top, rgb(29, 29, 29), rgb(160, 160, 160));
+    border: 2px solid #ccc;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+}
+
+#closeWelcome {
+    margin: 0 0 0 auto;
+    width: 20px;
+}
+
+#closeWelcome:hover {
+    color: rgb(143, 143, 143);
+    cursor: pointer;
+}
+
+.welcomeContent {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 24px;
+    flex: 1;
+    min-height: 0;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.welcomeContent img {
+    width: 240px;
+    height: 240px;
+    object-fit: contain;
+}
+
+.welcomeText {
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    text-align: left;
+    color: white;
+}
+
+.welcomeText p {
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.welcomeText #welcomeMessage {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#playerArtwork {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    align-self: center;
+    margin-top: 15px;
+}
+
+#nowPlaying {
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    margin: 10px 0;
+}

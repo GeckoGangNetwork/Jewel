@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" href="images/JewelLogo.png" type="image/png">
+    <script src="https://kit.fontawesome.com/99b826557c.js" crossorigin="anonymous"></script>
+    <title>Jewel</title>
+</head>
+<body>
+    <div class="wallpaper"></div>
+    <template id="Jewel-case">
+        <div class="cd-card">
+            <img src="/Images/placeholder.png"/>
+        </div>
+    </template>
+    <div class="music-player">
+        <div class="playerHeader"><p class="librarytitle">Music Player</p><p id="closePlayer">x</p></div>
+        <img id="playerArtwork" src="" alt="Album artwork">
+        <p id="nowPlaying">Nothing playing</p>
+
+        <audio id="audioPlayer"></audio>
+
+        <div class="player-controls">
+    <button id="previousTrack" type="button">
+        <i class="fa-solid fa-backward"></i>
+    </button>
+
+    <button id="playPause" type="button">
+        <i class="fa-solid fa-play"></i>
+    </button>
+
+    <button id="nextTrack" type="button">
+        <i class="fa-solid fa-forward"></i>
+    </button>
+</div>
+        <div class="seekbar-row">
+            <span id="currentTime">0:00</span>
+            <input type="range" id="seekBar" value="0" min="0" max="100">
+            <span id="duration">0:00</span>
+        </div>
+    </div>
+    <div class="taskbarContainer">
+        <div class="taskbar">
+            <img src="images/JewelLogo.png" alt="Jewel Logo"/>
+            <div class="apps">
+                <div class="app" id="libraryOpen">Library</div>
+                <div class="app" id="uploadOpen">Upload CD</div>
+                <div class="app" id="musicPlayerOpen">Music Player</div>
+            </div>
+        </div>
+    </div>
+    <div class="library">
+        <div class="libraryheader"><p class="librarytitle">Library</p><p id="closeLibrary">x</p></div>
+        <h1>Library</h1>
+        <p id="emptyLibraryMessage">No CDs added yet!</p>
+        <div id="libraryContent"></div>
+    </div>
+    <div class="uploadApp">
+    <div class="uploadheader"><p class="librarytitle">Upload CD</p><p id="closeUpload">x</p></div>
+    <form id="uploadForm">
+        <label for="albumArt">Album artwork</label>
+        <input type="file" accept="image/*" id="albumArt" required/>
+        <label for="albumMusic">Album music</label>
+        <input type="file" accept="audio/*" id="albumMusic" multiple required/>
+        <button type="submit">Add CD</button>
+    </form>
+    </div>
+    <div class="welcomeWindow">
+        <div class="welcomeHeader"><p class="librarytitle">Welcome</p><p id="closeWelcome">x</p></div>
+        <div class="welcomeContent">
+            <img src="images/JewelLogo.png" alt="Jewel Logo" />
+            <div class="welcomeText">
+                <p id="welcomeMessage">Welcome to Jewel!</p>
+                <p>Get started by adding your favorite CDs to your library!</p>
+                <p>This is a super simple digital "CD" manager made for a Hackclub YSWS called Disposition. This project is even heavily inspired by the UI from Disposition. It isn't super polished as I lost all motivation shortly after it started functioning.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
