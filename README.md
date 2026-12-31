@@ -4,7 +4,7 @@
 
 ## Jewel
 
-Jewel is a digital "CD" with a desktop theme. With Jewel you can put an album cover image, and audio files. Audio files input can be ripped from a physical cd, or obtained any other way - we don't judge.
+Jewel is a digital "CD" library/manager with a desktop theme. With Jewel you can put an album cover image, and audio files. Audio files input can be ripped from a physical cd, or obtained any other way - we don't judge.
 
 ## How to use Jewel
 
